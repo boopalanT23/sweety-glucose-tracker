@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import api from "../services/api";
 
 const getIndiaDate = (date) => {
@@ -16,6 +16,15 @@ const getToday = () => {
 };
 
 const EditReadingForm = ({ reading, onCancel, onUpdated }) => {
+
+    const formRef = useRef(null);
+
+    useEffect(() => {
+        formRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }, []);
 
     const [readingDate, setReadingDate] = useState(
         getIndiaDate(reading.reading_date)
@@ -57,7 +66,7 @@ const EditReadingForm = ({ reading, onCancel, onUpdated }) => {
     };
 
     return (
-        <div className="edit-reading-form">
+        <div ref={formRef} className="edit-reading-form">
 
             <h3>Edit Glucose Reading</h3>
 

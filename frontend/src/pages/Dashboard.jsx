@@ -283,16 +283,7 @@ const Dashboard = () => {
 
                     </section>
                 )}
-                {editingReading && (
-                    <EditReadingForm
-                        reading={editingReading}
-                        onCancel={() => setEditingReading(null)}
-                        onUpdated={async () => {
-                            setEditingReading(null);
-                            await fetchDashboardData();
-                        }}
-                    />
-                )}
+
                 <GlucoseChart readings={readings} />
 
                 {/* Reading History */}
@@ -325,6 +316,7 @@ const Dashboard = () => {
                                         </td>
                                         <td>
                                             <button
+                                                type="button"
                                                 className="edit-button"
                                                 onClick={() => setEditingReading(reading)}
                                             >
@@ -370,6 +362,17 @@ const Dashboard = () => {
                     )}
 
                 </section>
+                {/* Edit Reading Form */}
+                {editingReading && (
+                    <EditReadingForm
+                        reading={editingReading}
+                        onCancel={() => setEditingReading(null)}
+                        onUpdated={async () => {
+                            setEditingReading(null);
+                            await fetchDashboardData();
+                        }}
+                    />
+                )}
 
             </main>
         </div>
