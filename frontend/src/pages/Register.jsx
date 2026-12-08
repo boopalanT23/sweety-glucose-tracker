@@ -1,14 +1,17 @@
 import { useState } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
 
-const Login = () => {
-    const { login } = useAuth();
-    const navigate = useNavigate();
-    const location = useLocation();
+const Register = () => {
 
+    const { register } = useAuth();
+    const navigate = useNavigate();
+
+    const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
+
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
@@ -16,15 +19,27 @@ const Login = () => {
         e.preventDefault();
 
         setError("");
+
+        if (password !== confirmPassword) {
+            setError("Passwords do not match.");
+            return;
+        }
+
         setLoading(true);
 
         try {
-            await login(email, password);
-            navigate("/dashboard");
+            await register(name, email, password);
+
+            navigate("/login", {
+                state: {
+                    message: "Registration successful! Please login."
+                }
+            });
 
         } catch (err) {
             setError(
-                err.response?.data?.message || "Login failed. Please try again."
+                err.response?.data?.message ||
+                "Registration failed. Please try again."
             );
 
         } finally {
@@ -34,17 +49,16 @@ const Login = () => {
 
     return (
         <div className="auth-container">
+
             <div className="auth-card">
 
                 <h1>Sweety</h1>
-                <h2>Welcome Back!</h2>
-                <p>Login to track your blood glucose levels.</p>
 
-                {location.state?.message && (
-                    <p className="success-message">
-                        {location.state.message}
-                    </p>
-                )}
+                <h2>Create Your Account</h2>
+
+                <p>
+                    Start tracking your blood glucose levels.
+                </p>
 
                 {error && (
                     <p className="error-message">{error}</p>
@@ -52,7 +66,18 @@ const Login = () => {
 
                 <form onSubmit={handleSubmit}>
 
+                    <label>Full Name</label>
+
+                    <input
+                        type="text"
+                        placeholder="Enter your name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        required
+                    />
+
                     <label>Email Address</label>
+
                     <input
                         type="email"
                         placeholder="Enter your email"
@@ -62,28 +87,40 @@ const Login = () => {
                     />
 
                     <label>Password</label>
+
                     <input
                         type="password"
-                        placeholder="Enter your password"
+                        placeholder="Create a password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
                     />
 
+                    <label>Confirm Password</label>
+
+                    <input
+                        type="password"
+                        placeholder="Confirm your password"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                        required
+                    />
+
                     <button type="submit" disabled={loading}>
-                        {loading ? "Logging in..." : "Login"}
+                        {loading ? "Creating Account..." : "Register"}
                     </button>
 
                 </form>
 
                 <p>
-                    Don't have an account?{" "}
-                    <Link to="/register">Register here</Link>
+                    Already have an account?{" "}
+                    <Link to="/login">Login here</Link>
                 </p>
 
             </div>
+
         </div>
     );
 };
 
-export default Login;
+export default Register;

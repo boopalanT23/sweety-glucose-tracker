@@ -67,7 +67,7 @@ const Dashboard = () => {
 
             await api.delete(`/readings/${id}`);
 
-            await fetchDashboardData(); 
+            await fetchDashboardData();
 
         } catch (err) {
             setError(
@@ -82,46 +82,46 @@ const Dashboard = () => {
 
     // Load data when dashboard opens 
     // Load dashboard data
-useEffect(() => {
-    let ignore = false;
+    useEffect(() => {
+        let ignore = false;
 
-    const loadDashboardData = async () => {
-        try {
-            const [readingsResponse, reportsResponse] =
-                await Promise.all([
-                    api.get(`/readings?page=${page}&limit=10`),
-                    api.get(`/readings/reports?date=${selectedDate}`)
-                ]);
+        const loadDashboardData = async () => {
+            try {
+                const [readingsResponse, reportsResponse] =
+                    await Promise.all([
+                        api.get(`/readings?page=${page}&limit=10`),
+                        api.get(`/readings/reports?date=${selectedDate}`)
+                    ]);
 
-            if (!ignore) {
-                setReadings(readingsResponse.data.readings);
-                setPagination(readingsResponse.data.pagination);
-                setReports(reportsResponse.data);
-                setError("");
+                if (!ignore) {
+                    setReadings(readingsResponse.data.readings);
+                    setPagination(readingsResponse.data.pagination);
+                    setReports(reportsResponse.data);
+                    setError("");
+                }
+
+            } catch (err) {
+                if (!ignore) {
+                    setError(
+                        err.response?.data?.message ||
+                        "Unable to load dashboard data."
+                    );
+                }
+
+            } finally {
+                if (!ignore) {
+                    setLoading(false);
+                }
             }
+        };
 
-        } catch (err) {
-            if (!ignore) {
-                setError(
-                    err.response?.data?.message ||
-                    "Unable to load dashboard data."
-                );
-            }
+        loadDashboardData();
 
-        } finally {
-            if (!ignore) {
-                setLoading(false);
-            }
-        }
-    };
+        return () => {
+            ignore = true;
+        };
 
-    loadDashboardData();
-
-    return () => {
-        ignore = true;
-    };
-
-}, [page, selectedDate]);
+    }, [page, selectedDate]);
 
     // Format date
     const formatDate = (date) => {
@@ -163,126 +163,126 @@ useEffect(() => {
                     onReadingAdded={fetchDashboardData}
                 />
 
-               {/* Report Date Selector */}
-<section className="report-filter">
+                {/* Report Date Selector */}
+                <section className="report-filter">
 
-    <label htmlFor="reportDate">
-        Select Report Date
-    </label>
+                    <label htmlFor="reportDate">
+                        Select Report Date
+                    </label>
 
-    <input
-        type="date"
-        id="reportDate"
-        value={selectedDate}
-        onChange={(e) => setSelectedDate(e.target.value)}
-    />
+                    <input
+                        type="date"
+                        id="reportDate"
+                        value={selectedDate}
+                        onChange={(e) => setSelectedDate(e.target.value)}
+                    />
 
-</section>
+                </section>
 
-{/* Glucose Reports */}
-{reports && (
-    <section className="report-section">
+                {/* Glucose Reports */}
+                {reports && (
+                    <section className="report-section">
 
-        <h2>Glucose Reports</h2>
+                        <h2>Glucose Reports</h2>
 
-        {/* Daily Report */}
-        <div className="report-card">
-            <h3>Daily Report</h3>
+                        {/* Daily Report */}
+                        <div className="report-card">
+                            <h3>Daily Report</h3>
 
-            {reports.daily.count === 0 ? (
-                <p>No readings recorded for this date.</p>
-            ) : (
-                <>
-                    <h2>
-                        Average: {Number(reports.daily.average).toFixed(1)}
-                    </h2>
+                            {reports.daily.count === 0 ? (
+                                <p>No readings recorded for this date.</p>
+                            ) : (
+                                <>
+                                    <h2>
+                                        Average: {Number(reports.daily.average).toFixed(1)}
+                                    </h2>
 
-                    <p>Highest: {reports.daily.maximum} mg/dL</p>
-                    <p>Lowest: {reports.daily.minimum} mg/dL</p>
-                    <p>Readings: {reports.daily.count}</p>
-                </>
-            )}
-        </div>
+                                    <p>Highest: {reports.daily.maximum} mg/dL</p>
+                                    <p>Lowest: {reports.daily.minimum} mg/dL</p>
+                                    <p>Readings: {reports.daily.count}</p>
+                                </>
+                            )}
+                        </div>
 
-        {/* Daily Reading Details */}
-        <div className="readings-section">
+                        {/* Daily Reading Details */}
+                        <div className="readings-section">
 
-            <h3>Daily Reading Details</h3>
+                            <h3>Daily Reading Details</h3>
 
-            {reports.daily.readings.length === 0 ? (
-                <p>No daily readings available.</p>
-            ) : (
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Time Slot</th>
-                            <th>Glucose Value</th>
-                        </tr>
-                    </thead>
+                            {reports.daily.readings.length === 0 ? (
+                                <p>No daily readings available.</p>
+                            ) : (
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Time Slot</th>
+                                            <th>Glucose Value</th>
+                                        </tr>
+                                    </thead>
 
-                    <tbody>
-                        {reports.daily.readings.map((reading) => (
-                            <tr key={reading.id}>
-                                <td>{reading.time_slot}</td>
-                                <td>{reading.glucose_value} mg/dL</td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            )}
+                                    <tbody>
+                                        {reports.daily.readings.map((reading) => (
+                                            <tr key={reading.id}>
+                                                <td>{reading.time_slot}</td>
+                                                <td>{reading.glucose_value} mg/dL</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            )}
 
-        </div>
+                        </div>
 
-        {/* Month-to-Date Report */}
-        <div className="report-card">
-            <h3>Month-to-Date Report</h3>
+                        {/* Month-to-Date Report */}
+                        <div className="report-card">
+                            <h3>Month-to-Date Report</h3>
 
-            {reports.monthToDate.count === 0 ? (
-                <p>No readings recorded this month up to the selected date.</p>
-            ) : (
-                <>
-                    <p>
-                        Period: {reports.monthToDate.startDate} to{" "}
-                        {reports.monthToDate.endDate}
-                    </p>
+                            {reports.monthToDate.count === 0 ? (
+                                <p>No readings recorded this month up to the selected date.</p>
+                            ) : (
+                                <>
+                                    <p>
+                                        Period: {reports.monthToDate.startDate} to{" "}
+                                        {reports.monthToDate.endDate}
+                                    </p>
 
-                    <h2>
-                        Average: {Number(reports.monthToDate.average).toFixed(1)}
-                    </h2>
+                                    <h2>
+                                        Average: {Number(reports.monthToDate.average).toFixed(1)}
+                                    </h2>
 
-                    <p>Highest: {reports.monthToDate.maximum} mg/dL</p>
-                    <p>Lowest: {reports.monthToDate.minimum} mg/dL</p>
-                    <p>Readings: {reports.monthToDate.count}</p>
-                </>
-            )}
-        </div>
+                                    <p>Highest: {reports.monthToDate.maximum} mg/dL</p>
+                                    <p>Lowest: {reports.monthToDate.minimum} mg/dL</p>
+                                    <p>Readings: {reports.monthToDate.count}</p>
+                                </>
+                            )}
+                        </div>
 
-        {/* Previous Month Report */}
-        <div className="report-card">
-            <h3>Previous Month Report</h3>
+                        {/* Previous Month Report */}
+                        <div className="report-card">
+                            <h3>Previous Month Report</h3>
 
-            {reports.previousMonth.count === 0 ? (
-                <p>No readings recorded in the previous month.</p>
-            ) : (
-                <>
-                    <p>
-                        Period: {reports.previousMonth.startDate} to{" "}
-                        {reports.previousMonth.endDate}
-                    </p>
+                            {reports.previousMonth.count === 0 ? (
+                                <p>No readings recorded in the previous month.</p>
+                            ) : (
+                                <>
+                                    <p>
+                                        Period: {reports.previousMonth.startDate} to{" "}
+                                        {reports.previousMonth.endDate}
+                                    </p>
 
-                    <h2>
-                        Average: {Number(reports.previousMonth.average).toFixed(1)}
-                    </h2>
+                                    <h2>
+                                        Average: {Number(reports.previousMonth.average).toFixed(1)}
+                                    </h2>
 
-                    <p>Highest: {reports.previousMonth.maximum} mg/dL</p>
-                    <p>Lowest: {reports.previousMonth.minimum} mg/dL</p>
-                    <p>Readings: {reports.previousMonth.count}</p>
-                </>
-            )}
-        </div>
+                                    <p>Highest: {reports.previousMonth.maximum} mg/dL</p>
+                                    <p>Lowest: {reports.previousMonth.minimum} mg/dL</p>
+                                    <p>Readings: {reports.previousMonth.count}</p>
+                                </>
+                            )}
+                        </div>
 
-    </section>
-)}
+                    </section>
+                )}
                 {editingReading && (
                     <EditReadingForm
                         reading={editingReading}

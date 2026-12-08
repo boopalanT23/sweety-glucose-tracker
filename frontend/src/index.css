@@ -50,7 +50,7 @@ body {
     margin-bottom: 10px;
 }
 
-.auth-card > p {
+.auth-card>p {
     color: #718181;
     margin-bottom: 25px;
     line-height: 1.6;
@@ -161,12 +161,12 @@ body {
     padding: 40px 24px;
 }
 
-.dashboard-content > h2 {
+.dashboard-content>h2 {
     font-size: 25px;
     margin-bottom: 8px;
 }
 
-.dashboard-content > p {
+.dashboard-content>p {
     color: #82918e;
     margin-bottom: 35px;
 }
@@ -176,8 +176,8 @@ body {
     margin-top: 35px;
 }
 
-.report-section > h2,
-.readings-section > h2 {
+.report-section>h2,
+.readings-section>h2 {
     font-size: 20px;
     margin-bottom: 20px;
 }
@@ -236,7 +236,8 @@ th {
     font-weight: 600;
 }
 
-th, td {
+th,
+td {
     padding: 16px;
     border-bottom: 1px solid #edf1f0;
     white-space: nowrap;
@@ -265,6 +266,7 @@ td {
         padding: 28px 22px;
     }
 }
+
 /* Add Glucose Reading Form */
 
 .add-reading-section {
@@ -280,7 +282,7 @@ td {
     margin-bottom: 8px;
 }
 
-.add-reading-section > p {
+.add-reading-section>p {
     color: #82918e;
     font-size: 14px;
     margin-bottom: 22px;
@@ -345,6 +347,7 @@ td {
         grid-template-columns: 1fr;
     }
 }
+
 .delete-button {
     padding: 8px 14px;
     border: none;
@@ -364,6 +367,7 @@ td {
     opacity: 0.5;
     cursor: not-allowed;
 }
+
 /* Edit Reading Form */
 
 .edit-reading-form {
@@ -423,6 +427,7 @@ td {
         grid-template-columns: 1fr;
     }
 }
+
 /* Glucose Trend Chart */
 
 .chart-section {
@@ -438,11 +443,12 @@ td {
     margin-bottom: 8px;
 }
 
-.chart-section > p {
+.chart-section>p {
     color: #82918e;
     font-size: 14px;
     margin-bottom: 25px;
 }
+
 /* Pagination */
 
 .pagination-controls {
@@ -473,6 +479,7 @@ td {
     font-size: 14px;
     color: #526b65;
 }
+
 .report-filter {
     background: white;
     padding: 22px;
